@@ -21,14 +21,25 @@ amusement.
   welcome."). These are **shown locally only — never sent** to anyone.
 - **Custom logo** — a little camera with a nagging speech bubble. 🟠
 
-## ⚠️ Honest note on "auto-send"
+## Sending: one tap, or genuinely zero extra taps
 
-WhatsApp does **not** allow any third-party app to silently send a message with
-zero taps — that's a hard platform security restriction, not a limitation of
-this app. So the real flow is:
+WhatsApp has no public API to send a message, so SnapNag opens the chat with the
+photo already attached. There are two modes:
 
-> Snap the photo → WhatsApp opens **directly in your person's chat with the
-> photo already attached** → you tap WhatsApp's send button once.
+**Default (no special permission):**
+
+> Snap → WhatsApp opens **in your person's chat with the photo attached** → you
+> tap Send once.
+
+**One-tap auto-send (optional):** Turn on **SnapNag Auto-Send** in Settings (it
+opens Android's Accessibility settings). SnapNag then taps WhatsApp's **Send**
+button for you, so the only thing you touch is the shutter.
+
+> This uses Android's Accessibility Service — the same mechanism the "auto-call
+> on WhatsApp" apps use. It's a "robot finger" that simulates the tap; there is
+> no official API for it. It only acts **inside WhatsApp**, and only in a short
+> window **right after you snap**. It can break if WhatsApp changes its UI, in
+> which case you just tap Send yourself (the default flow still works).
 
 The contact pre-selection uses WhatsApp's `jid` mechanism, which works best when
 the saved contact number includes the full international code (e.g. `+9198...`).
@@ -67,5 +78,7 @@ Requires the Android SDK + JDK 17:
 
 - **Camera** — to take the snap.
 - **Contacts** — only to let you pick who to nag (read once, stored locally).
+- **Accessibility (optional)** — only if you enable one-tap auto-send; used
+  solely to tap WhatsApp's Send button for you.
 
 Everything stays on your phone; SnapNag has no server.

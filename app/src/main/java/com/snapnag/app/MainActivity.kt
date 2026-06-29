@@ -145,6 +145,12 @@ class MainActivity : AppCompatActivity() {
             else -> null
         }
 
+        // If the user enabled the accessibility "robot finger", arm it so it taps
+        // Send for us as soon as WhatsApp's compose screen shows up.
+        if (AutoSendService.isEnabled(this)) {
+            AutoSendService.arm()
+        }
+
         try {
             if (target != null) {
                 intent.setPackage(target)

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.ContactsContract
+import android.provider.Settings
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
@@ -16,6 +17,7 @@ import androidx.core.content.ContextCompat
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var currentTarget: TextView
+    private lateinit var autoSendStatus: TextView
 
     private val pickContact =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -36,8 +38,19 @@ class SettingsActivity : AppCompatActivity() {
         setContentView(R.layout.activity_settings)
 
         currentTarget = findViewById(R.id.currentTarget)
+        autoSendStatus = findViewById(R.id.autoSendStatus)
         findViewById<Button>(R.id.pickButton).setOnClickListener { onPickClicked() }
+        findViewById<Button>(R.id.autoSendButton).setOnClickListener {
+            // Opens system Accessibility settings where the user flips on SnapNag Auto-Send.
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            Toast.makeText(this, "Find \"SnapNag Auto-Send\" and switch it on. ⚡", Toast.LENGTH_LONG).show()
+        }
 
+        refresh()
+    }
+
+    override fun onResume() {
+        super.onResume()
         refresh()
     }
 
@@ -48,6 +61,11 @@ class SettingsActivity : AppCompatActivity() {
             "Currently nagging:\n$name\n$number"
         } else {
             "No one selected yet."
+        }
+        autoSendStatus.text = if (AutoSendService.isEnabled(this)) {
+            "⚡ One-tap auto-send: ON\nSnaps send themselves — no extra tap."
+        } else {
+            "One-tap auto-send: OFF\nTurn it on so WhatsApp's Send gets tapped for you."
         }
     }
 
