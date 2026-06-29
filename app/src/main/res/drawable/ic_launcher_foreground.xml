@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Camera body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,46 h7 l4,-6 h18 l4,6 h7 a5,5 0 0 1 5,5 v22 a5,5 0 0 1 -5,5 H34 a5,5 0 0 1 -5,-5 V51 a5,5 0 0 1 5,-5 z" />
+
+    <!-- Lens (outer) -->
+    <path
+        android:fillColor="#FF7043"
+        android:pathData="M54,50 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" />
+    <!-- Lens (inner) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,50 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+    <!-- Speech bubble (the 'nag') -->
+    <path
+        android:fillColor="#FFEB3B"
+        android:pathData="M70,28 h18 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 H80 l-5,6 v-6 h-5 a4,4 0 0 1 -4,-4 V32 a4,4 0 0 1 4,-4 z" />
+    <!-- Bubble exclamation -->
+    <path
+        android:fillColor="#E65100"
+        android:pathData="M78,32 h3 v8 h-3 z M78,42 h3 v3 h-3 z" />
+</vector>

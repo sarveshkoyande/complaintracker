@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SnapNag</string>
+    <string name="snap">Snap</string>
+    <string name="snap_hint">Tap. Snap. Nag. 📸</string>
+    <string name="settings_button">⚙️  Settings</string>
+    <string name="settings_title">Who to Nag</string>
+    <string name="settings_blurb">Pick the lucky someone. Every snap you take flies straight to their WhatsApp.</string>
+    <string name="pick_contact">Pick from contacts</string>
+</resources>
