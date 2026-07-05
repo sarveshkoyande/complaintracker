@@ -45,6 +45,32 @@ The contact pre-selection uses WhatsApp's `jid` mechanism, which works best when
 the saved contact number includes the full international code (e.g. `+9198...`).
 If WhatsApp can't resolve the number it falls back to its own contact picker.
 
+## 📊 Spend accountability (optional)
+
+A transparency tool for sharing your own spending with a partner — handy as a
+self-imposed accountability aid.
+
+- When a bank/UPI SMS starting with **"Sent Rs…"** arrives, SnapNag forwards its
+  text to your **partner's WhatsApp** (number set in Settings, editable).
+- On first launch it sends a one-time **"I've installed SnapNag"** message.
+- With **Tamper alert** (Device Admin) on, turning off spend-sharing or removing
+  the app first requires disabling Device Admin, which sends your partner a
+  **"being removed"** heads-up.
+
+**This is designed to run on your own phone, with your own consent:**
+
+- It uses the **normal Android SMS permission** — you grant it once, visibly.
+  There is no hidden/stealth mode, and the app is not disguised.
+- The destination number is shown and editable in Settings; nothing is secret.
+- **Delivery caveat:** auto-forwarding to WhatsApp is reliable while the screen
+  is on (the usual case right after you pay). When the phone is locked/idle,
+  Android blocks background app launches, so a forward may wait until the screen
+  is next on. If you need guaranteed delivery, plain-SMS forwarding is rock-solid
+  — ask and it can be switched.
+
+Set it up in **Settings → 📊 Spend accountability**: enter the partner number,
+grant SMS access, and (optionally) enable the tamper alert.
+
 ## 📥 Getting the APK (no Android Studio needed)
 
 This repo builds the APK for you on **GitHub Actions**:
@@ -80,5 +106,9 @@ Requires the Android SDK + JDK 17:
 - **Contacts** — only to let you pick who to nag (read once, stored locally).
 - **Accessibility (optional)** — only if you enable one-tap auto-send; used
   solely to tap WhatsApp's Send button for you.
+- **SMS (optional)** — only if you enable spend accountability; used to detect
+  "Sent Rs…" transaction texts and forward them to your partner.
+- **Device Admin (optional)** — only if you enable the tamper alert; used solely
+  to notify your partner when spend-sharing is turned off.
 
 Everything stays on your phone; SnapNag has no server.

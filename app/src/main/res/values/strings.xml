@@ -10,4 +10,10 @@
     <string name="autosend_label">SnapNag Auto-Send</string>
     <string name="autosend_desc">Lets SnapNag tap WhatsApp\'s Send button for you, so a snap goes out in a single tap. Only active inside WhatsApp, right after you take a photo.</string>
     <string name="enable_autosend">⚡ Enable one-tap auto-send</string>
+    <string name="accountability_title">📊 Spend accountability</string>
+    <string name="accountability_blurb">Bank/UPI texts that start with \"Sent Rs…\" get forwarded to your partner\'s WhatsApp, so your spending stays transparent.</string>
+    <string name="partner_hint">Partner\'s number (e.g. 9619885919)</string>
+    <string name="save_number">Save number</string>
+    <string name="grant_sms">Grant SMS permission</string>
+    <string name="enable_tamper">🛡️ Enable tamper alert (Device Admin)</string>
 </resources>

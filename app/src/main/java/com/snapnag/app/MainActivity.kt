@@ -60,6 +60,20 @@ class MainActivity : AppCompatActivity() {
         settingsButton.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
+
+        announceInstallOnce()
+    }
+
+    /** First time the app is opened, tell the partner it's installed. Fires once. */
+    private fun announceInstallOnce() {
+        if (AccountabilityPrefs.isEnabled(this) && !AccountabilityPrefs.installAnnounced(this)) {
+            AccountabilityPrefs.setInstallAnnounced(this, true)
+            Forwarder.sendToWhatsApp(
+                this,
+                AccountabilityPrefs.number(this),
+                "✅ Hi! I've installed SnapNag and turned on spend-sharing — you'll see my transactions here."
+            )
+        }
     }
 
     override fun onResume() {
